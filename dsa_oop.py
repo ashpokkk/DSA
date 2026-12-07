@@ -1,17 +1,39 @@
-def largest(arr):
-     max_num = arr[0]
-     for i in range(1, len(arr)):
-        if arr[i] >= max_num:
-           max_num = arr[i]
+class NumberCollection:
+    def __init__(self, arr):
+        if not arr:
+            raise ValueError("arr must not be empty")
+        self.arr = arr
 
 
-     print("The largest number is:",max_num)
+class Largest(NumberCollection):
+    def find(self):
+        current_largest = self.arr[0]
+        for i in range(len(self.arr) - 1):
+            if current_largest < self.arr[i + 1]:
+                current_largest = self.arr[i + 1]
 
+
+        return current_largest
+               
+
+
+class Smallest(NumberCollection):
+    def find(self):
+        current_smallest = self.arr[0]
+        for i in range(len(self.arr)-1):
+            if current_smallest > self.arr[i + 1]:
+                current_smallest = self.arr[i + 1]
+        return current_smallest
 
 
 def main():
- arr = [6,7,8,9]
- largest(arr)
+    print("Input an array to find the largest and smallest number")
+    arr = []
+    arr = list(map(int , input("Enter the numbers separated by space: ").split()))
+    
+    print("The largest number is:", Largest(arr).find(),"\n")
+    print("The smallest number is:", Smallest(arr).find())
+
 
 if __name__ == "__main__":
     main()
