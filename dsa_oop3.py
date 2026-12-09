@@ -25,10 +25,9 @@ class BillCalculator(ShoppingCart):
 class Discount(BillCalculator):
      discount = 0.1
      def apply_discount(self, total):
-         discount = total * discount
+         discount = total * self.discount
          print("Discount: ", discount)
          discount_total = total - discount
-
          
          return discount_total
 
@@ -39,9 +38,9 @@ class Discount(BillCalculator):
 def main():
   arr = [560,367,987,900,400]
   prices = ShoppingCart(arr)
-  print("Total: ", BillCalculator().total())
-  print("Average:", BillCalculator().average())
-  print("Discounted Total:", Discount().apply_discount(BillCalculator(prices).total()))
+  print("Total: ", BillCalculator(arr).total())
+  print("Average:", BillCalculator(arr).average())
+  print("Discounted Total:", Discount(arr).apply_discount(BillCalculator(arr).total()))
 
 
 
