@@ -13,11 +13,10 @@ class CalculateMark(Check):
 
       return total
    def average(self):
-       average = 0
-       for i in range(len(self.marks)):
-          average = self.total / len(self.marks)
+      
+      average = self.total() / len(self.marks)
 
-       return average
+      return average
       
     
          
@@ -27,13 +26,13 @@ class Result( CalculateMark ):
            raise ValueError("Banday kay putar ban keh sahi marks dalo")
           
      if average >= 90:
-            print("Your grade is A")
-     elif average >= 70 or average <= 80:
-            print("Your grade is B")
-     elif average >= 60 or average <= 69:
-            print("Your grade is C")
-     elif average >= 50 or average <= 59:
-             print("Your grade is D")
+            return "A"
+     elif average >= 80 :
+            return "B"
+     elif average >= 70 :
+            return "C"
+     elif average >= 60 :
+             return "D"
      else:
          print("You're fail. Go study again")
              
@@ -44,8 +43,8 @@ class Result( CalculateMark ):
 def main():
   m = []
   m = list(map(int, input("Enter your marks:"). split()))
-  mark = Check(m)
-  print("The results: ", Result(m).your_scroll())
+  results =  Result(m)  
+  print("Your result is:", results.your_scroll(results.average()))
 
 
 if __name__ == "__main__":
