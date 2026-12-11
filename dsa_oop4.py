@@ -35,6 +35,8 @@ class Result( CalculateMark ):
              return "D"
      else:
          print("You're fail. Go study again")
+         return " F"
+      
              
 
 
