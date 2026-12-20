@@ -36,7 +36,8 @@ class Discount(BillCalculator):
 
 
 def main():
-  arr = [560,367,987,900,400]
+  arr = []
+  arr = list(map(int , input("Enter the prices: ").split())) 
   prices = ShoppingCart(arr)
   print("Total: ", BillCalculator(arr).total())
   print("Average:", BillCalculator(arr).average())
