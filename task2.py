@@ -21,7 +21,6 @@ class solution:
         break
        elif self.target < nums[mid]:
           high = mid - 1
-
        elif self.target > nums[mid]:
           low = mid + 1
          
